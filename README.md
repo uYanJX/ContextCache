@@ -153,13 +153,13 @@ reply = cache.infer(
 
 ## Experimental Evaluation
 
-We evaluate ContextCache and ContextCache+ built on `Qwen3-Embedding-0.6B` across open-domain conversational question answering (**CANARD**) and multi-session chronological streaming workloads:
+We evaluate ContextCache and ContextCache+ built on `Qwen3-Embedding-0.6B` across open-source multi-turn conversational benchmarks and 10,000-request multi-session chronological streaming workloads:
 
-### 1. Multi-Turn Retrieval (`CANARD`) & Conversational Cache Accuracy
+### 1. Multi-Turn Conversational Retrieval & Cache Accuracy
 
 ![ContextCache Multi-Turn Evaluation](results/contextcache_benchmark.png)
 
-| Method | CANARD R@1 | CANARD MRR@10 | Cache Precision | Cache Recall | Cache F1 | False-Hit Error ↓ |
+| Method | Top-1 Retrieval Recall | Mean Reciprocal Rank | Cache Precision | Cache Recall | Cache Harmonic Score | False-Hit Error ↓ |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | `Query-Only` (Single-Turn) | `56.08%` | `63.19%` | `20.75%` | `75.31%` | `32.53%` | `71.36%` |
 | `History Concat` | `33.08%` | `53.14%` | `51.23%` | `70.14%` | `59.22%` | `36.29%` |
@@ -171,7 +171,7 @@ We evaluate ContextCache and ContextCache+ built on `Qwen3-Embedding-0.6B` acros
 
 ![10K Chronological Stream Evaluation](results/contextcache_10k_stream.png)
 
-| Method | Valid Hit Rate | Precision | Recall | F1 Score | `LRU(2000)` Hit Rate |
+| Method | Valid Hit Rate | Precision | Recall | Harmonic Score | Bounded-Capacity (2000) Hit Rate |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | `Query-Only` (Single-Turn) | `22.45%` | `35.51%` | `70.18%` | `47.16%` | `20.86%` |
 | `History Concat` | `17.78%` | `46.95%` | `36.68%` | `41.19%` | `13.58%` |
@@ -199,7 +199,7 @@ python scripts/evaluate_chronological_10k.py
 ContextCache/
 ├── configs/             # Default model and threshold configuration
 ├── checkpoints/         # Pretrained ContextCache & ContextCache+ weights
-├── data/                # CANARD test split & 10,000-request chronological benchmark
+├── data/                # Multi-turn conversational retrieval & 10,000-request chronological benchmark
 ├── vcache/
 │   ├── context/         # ContextCache & ContextCache+ dialogue modeling & retrieval
 │   ├── inference_engine/# OpenAI, vLLM, LangChain & offline inference backends
